@@ -1,0 +1,32 @@
+import {
+  PowerBIIcon, DAXIcon, PowerQueryIcon, LookerIcon, MetabaseIcon, ExcelIcon, ChartIcon, TargetIcon,
+  SQLIcon, PythonIcon, BigQueryIcon, SnowflakeIcon, GCPIcon, FlowIcon, SchemaIcon, AirflowIcon,
+  LLMIcon, RAGIcon, AgentIcon, N8NIcon, VectorIcon, EmbeddingIcon, OpenAIIcon, GoogleIcon,
+} from './TechIcons';
+
+export const techIconMap = {
+  powerbi:    PowerBIIcon,
+  dax:        DAXIcon,
+  powerquery: PowerQueryIcon,
+  looker:     LookerIcon,
+  metabase:   MetabaseIcon,
+  excel:      ExcelIcon,
+  chart:      ChartIcon,
+  target:     TargetIcon,
+  sql:        SQLIcon,
+  python:     PythonIcon,
+  bigquery:   BigQueryIcon,
+  snowflake:  SnowflakeIcon,
+  gcp:        GCPIcon,
+  flow:       FlowIcon,
+  schema:     SchemaIcon,
+  airflow:    AirflowIcon,
+  llm:        LLMIcon,
+  rag:        RAGIcon,
+  agent:      AgentIcon,
+  n8n:        N8NIcon,
+  vector:     VectorIcon,
+  embedding:  EmbeddingIcon,
+  openai:     OpenAIIcon,
+  google:     GoogleIcon,
+};
