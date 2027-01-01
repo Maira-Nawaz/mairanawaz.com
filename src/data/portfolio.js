@@ -73,14 +73,16 @@ export const skills = [
     icon: 'Database',
     hint: 'Pipelines, warehouses and reliable data flow',
     items: [
-      { name: 'SQL',           iconKey: 'sql',       tier: 'core' },
-      { name: 'Python',        iconKey: 'python',    tier: 'core' },
-      { name: 'BigQuery',      iconKey: 'bigquery',  tier: 'core' },
-      { name: 'Snowflake',     iconKey: 'snowflake', tier: 'practical' },
-      { name: 'GCP',           iconKey: 'gcp',       tier: 'practical' },
-      { name: 'ETL / ELT',     iconKey: 'flow',      tier: 'core' },
-      { name: 'Data Modeling', iconKey: 'schema',    tier: 'practical' },
-      { name: 'Airflow',       iconKey: 'airflow',   tier: 'exploring' },
+      { name: 'SQL',                iconKey: 'sql',       tier: 'core' },
+      { name: 'Python',             iconKey: 'python',    tier: 'core' },
+      { name: 'BigQuery',           iconKey: 'bigquery',  tier: 'core' },
+      { name: 'Snowflake',          iconKey: 'snowflake', tier: 'practical' },
+      { name: 'Microsoft Fabric',   iconKey: 'flow',      tier: 'practical' },
+      { name: 'PySpark',            iconKey: 'python',    tier: 'practical' },
+      { name: 'GCP',                iconKey: 'gcp',       tier: 'practical' },
+      { name: 'ETL / ELT',          iconKey: 'flow',      tier: 'core' },
+      { name: 'Data Modeling',      iconKey: 'schema',    tier: 'practical' },
+      { name: 'Airflow',            iconKey: 'airflow',   tier: 'exploring' },
     ],
   },
   {
@@ -476,6 +478,29 @@ export const projects = [
   },
 
   // ── Data Engineering ───────────────────────────────────────────────────────
+  {
+    id: 19,
+    title: 'CFPB Consumer Complaints Analytics — Microsoft Fabric',
+    category: 'Data Engineering',
+    shortDesc:
+      'End-to-end data engineering project built on Microsoft Fabric — Kaggle ingestion, Medallion architecture (Bronze/Silver/Gold), PySpark transforms, dimensional modelling, and a 3-page Power BI report.',
+    problem:
+      'Consumer Financial Protection Bureau (CFPB) complaint data — over 900k records — is messy: mixed date formats, invalid date sequences, non-standard product/issue categories and free-text narratives. The goal was to take raw Kaggle-ingested data through a governed pipeline to a decision-ready Power BI report covering complaint volume, drivers and resolution performance.',
+    solution:
+      'Built the full Microsoft Fabric stack: Kaggle API ingestion into a Bronze Lakehouse, a PySpark Bronze→Silver notebook (profiling, validation, standardisation, date-sequence quarantine, narrative drop), a Gold Warehouse with star-schema DDL + a full-refresh stored procedure, semantic model with Total Complaints / Timely Response % / Dispute % / Avg Days measures, and a 3-page Power BI report. The whole flow is orchestrated by a Fabric end-to-end Data Pipeline (`pl_cfpb_end2end`).',
+    tech: ['Microsoft Fabric', 'PySpark', 'SQL', 'Power BI', 'Fabric Data Factory', 'Lakehouse', 'Warehouse', 'Delta', 'Kaggle API'],
+    outcomes: [
+      'Silver processing run: 896,931 clean records + 7,052 quarantined (invalid date sequences)',
+      'Gold star schema — 1 fact table + 7 dimensions (date · product · issue · company · location · channel · response)',
+      '3-page Power BI report: Complaints Overview · Complaint Drivers · Response & Resolution',
+      'Single orchestrated Fabric pipeline covers ingestion → Silver notebook → endpoint refresh → Gold load → semantic-model refresh',
+    ],
+    githubUrl: 'https://github.com/Maira-Nawaz/microsoft-fabric-cfpb-analytics',
+    liveUrl: '',
+    image: 'https://raw.githubusercontent.com/Maira-Nawaz/microsoft-fabric-cfpb-analytics/main/docs/images/dashboard-overview.jpg',
+    featured: true,
+    showcase: true,
+  },
   {
     id: 14,
     title: 'End-to-End Data Platform (Client Engagement)',
